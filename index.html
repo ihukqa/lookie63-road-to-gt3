@@ -118,7 +118,7 @@ nav{position:fixed;inset:0 0 auto;z-index:60;background:var(--bg);border-bottom:
 .drive-seq.rm .drive-car{position:relative;bottom:auto;margin:30px auto 0}
 .drive-seq.rm .drive-road,.drive-seq.rm .drive-dust,.drive-seq.rm .drive-hint{display:none}
 @media(max-width:760px){.drive-car{width:86vw;bottom:21.5vh}.drive-giant{top:8vh}.drive-caption{margin-top:0}.drive-road{bottom:20vh}.drive-dust{bottom:calc(20vh - 16px)}.drive-cta{margin-top:12px}}
-@media(max-width:480px){.drive-car{width:62vw;bottom:22vh}.drive-dust{width:300px;height:80px}}
+@media(max-width:480px){.drive-seq{height:180vh}.drive-car{width:62vw;bottom:22vh}.drive-car img{transition:opacity .12s linear}.drive-dust{width:300px;height:80px}}
 
 .scene{position:relative;overflow:hidden;background:var(--bg);color:var(--ink)}
 .scene img.bg{width:100%;aspect-ratio:16/7.6;object-fit:cover;object-position:center 58%}
@@ -764,11 +764,24 @@ function driveUpdate(){
   if(reduced)return;
   var r=seq.getBoundingClientRect(),vh=window.innerHeight;
   var p=clamp(-r.top/(r.height-vh),0,1);
-  var x=-12+102*Math.pow(p,1.8); /* vw: eased travel — slow through the GT3 fade-in so it is fully on screen and crosses the centre visibly, then accelerates away */
+  var isMob=window.innerWidth<=480;
+  var x;
+  if(isMob){
+    /* MOBILE (<=480px) F1 FIX: park the car fully in frame before the GT3
+       fade completes, hold it there, then drive it off for the dust phase.
+       Parked x=30vw + 62vw car = 92vw right edge, inside the viewport at
+       every phone width. Runway is 180vh on mobile only (see CSS), so the
+       park spans ~120px of scroll and the fade has time to settle. */
+    if(p<=0.66){x=-12+42*Math.pow(p/0.66,1.5);}
+    else if(p<=0.78){x=30;}
+    else{x=30+60*Math.pow((p-0.78)/0.22,1.8);}
+  }else{
+    x=-12+102*Math.pow(p,1.8); /* vw: eased travel — slow through the GT3 fade-in so it is fully on screen and crosses the centre visibly, then accelerates away */
+  }
   driveCar.style.transform="translateX("+x+"vw)";
   imgLexy.style.opacity=1-fade(p,0.28,0.38);
   imgE63.style.opacity=fade(p,0.34,0.44)*(1-fade(p,0.52,0.60));
-  imgGt3.style.opacity=fade(p,0.58,0.66);
+  imgGt3.style.opacity=isMob?fade(p,0.52,0.60):fade(p,0.58,0.66);
   var ph=p<0.34?0:(p<0.56?1:(p<0.82?2:3));
   driveTitle.textContent=drivePhases[ph].t;
   driveText.textContent=drivePhases[ph].x;
