@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lookie63-road-to-gt3-ihukqas-projects.vercel.app/sitemap.xml
