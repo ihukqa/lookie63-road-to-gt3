@@ -1,6 +1,7 @@
 # Lookie63 — Road to GT3
 
-A free website for Kenyan car creator **Lookman "Lookie" Hasham** — **Lookie63**
+A free website following the **Lookie63** channel — a Kenyan car creator's
+road to a Porsche 911 GT3
 (YouTube ~100K subscribers, Instagram [@lookie63s_ke](https://www.instagram.com/lookie63s_ke) ~540K).
 
 The site follows Lookie's journey flipping cheap cars to afford a **Porsche 911 GT3**:
@@ -47,9 +48,10 @@ Dark only (volcanic black) — no light theme anywhere.
 - `lexy.webp` — the real finished Lexy (World Rally Blue, gold rims), photographed being washed.
 - `lexy-cut.png` — clean studio render of a same-model Forester SF5 in World Rally Blue with gold wheels (v4: replaces the v3 cut-out — wrong angle, magenta background, water droplets; v6: windshield sheen flattened to flat dark grey to match the side windows). True transparent background, no reflections.
 - `e63-bought.jpg`, `e63-start.jpg`, `e63-drive.jpg`, `lexy-reveal.jpg`,
-  `bentley-crashed.jpg` — genuine YouTube thumbnails (maxres) from Lookie's own
-  episode videos, used to link back to the episodes. They show Lookie — site use
-  of his likeness still awaits his consent (Plan A §5).
+  `bentley-crashed.jpg` — genuine YouTube thumbnails (maxres) from the channel's
+  own episode videos, used to link back to the episodes. Faces are blurred in
+  the image files (24 Dec 2026 — thumbnails retained with faces covered, per
+  Hirbo's order).
 - `e63-white.webp` — clean studio render of a same-model E63 in white (v4: replaces the v3 cut-out — a building reflected in the side windows). True transparent background, no reflections. The real car is verified white in the start-attempt and first-drive episode stills.
 - `gt3-{white,red,blue,yellow,green}.webp` — one GT3 studio photo repainted into
   five distinct colours (Guards Red, Shark Blue, Racing Yellow, Python Green,
